@@ -1,0 +1,95 @@
+{
+  "settings": {
+    "keep_days": 14,
+    "max_items_per_source": 60
+  },
+  "sources": [
+    {
+      "id": "cna-finance",
+      "name": "中央社 產經證券",
+      "market": "tw",
+      "url": "https://feeds.feedburner.com/rsscna/finance",
+      "enabled": true,
+      "filter": "none",
+      "color": "#D9661F"
+    },
+    {
+      "id": "ltn-business",
+      "name": "自由時報 財經",
+      "market": "tw",
+      "url": "https://news.ltn.com.tw/rss/business.xml",
+      "enabled": true,
+      "filter": "none",
+      "color": "#2F7DD1"
+    },
+    {
+      "id": "cna-world",
+      "name": "中央社 國際",
+      "market": "global",
+      "url": "https://feeds.feedburner.com/rsscna/intworld",
+      "enabled": true,
+      "filter": "finance",
+      "color": "#C2417A"
+    },
+    {
+      "id": "ltn-world",
+      "name": "自由時報 國際",
+      "market": "global",
+      "url": "https://news.ltn.com.tw/rss/world.xml",
+      "enabled": true,
+      "filter": "finance",
+      "color": "#2E9E78"
+    },
+    {
+      "id": "cnyes-tw",
+      "name": "鉅亨網 台股",
+      "market": "tw",
+      "url": "",
+      "enabled": false,
+      "filter": "none",
+      "color": "#7A5AC8",
+      "note": "待驗證：尚未確認 RSS 網址。找到可用網址後填入 url，並把 enabled 改成 true。"
+    },
+    {
+      "id": "cnyes-us",
+      "name": "鉅亨網 美股",
+      "market": "global",
+      "url": "",
+      "enabled": false,
+      "filter": "none",
+      "color": "#8A6D1F",
+      "note": "待驗證：尚未確認 RSS 網址。找到可用網址後填入 url，並把 enabled 改成 true。"
+    },
+    {
+      "id": "udn-money",
+      "name": "經濟日報",
+      "market": "tw",
+      "url": "",
+      "enabled": false,
+      "filter": "none",
+      "color": "#B23A3A",
+      "note": "待驗證：尚未確認 RSS 網址。找到可用網址後填入 url，並把 enabled 改成 true。"
+    },
+    {
+      "id": "ctee",
+      "name": "工商時報",
+      "market": "tw",
+      "url": "",
+      "enabled": false,
+      "filter": "none",
+      "color": "#3C8F9E",
+      "note": "待驗證：尚未確認 RSS 網址。找到可用網址後填入 url，並把 enabled 改成 true。"
+    }
+  ],
+  "topics": {
+    "台股大盤": ["台股", "加權指數", "櫃買", "三大法人", "外資", "集中市場", "台指期", "成交量"],
+    "半導體與AI": ["台積電", "半導體", "晶圓", "晶片", "輝達", "NVIDIA", "AI", "伺服器", "費半", "費城半導體", "先進封裝", "記憶體"],
+    "美股": ["美股", "道瓊", "那斯達克", "納斯達克", "標普", "S&P", "華爾街", "那指", "費半"],
+    "利率與匯率": ["Fed", "聯準會", "降息", "升息", "利率", "央行", "匯率", "新台幣", "美元", "日圓", "人民幣", "通膨", "CPI", "殖利率"],
+    "財報與股利": ["財報", "營收", "獲利", "EPS", "股利", "配息", "法說會", "股東會", "盈餘"],
+    "原物料與能源": ["油價", "原油", "黃金", "金價", "銅價", "布蘭特", "天然氣"],
+    "關稅與貿易": ["關稅", "貿易", "出口", "進口", "制裁", "晶片管制"],
+    "ETF與基金": ["ETF", "基金", "債券", "投信"]
+  },
+  "finance_keywords": ["股", "債", "經濟", "投資", "銀行", "GDP", "景氣", "就業", "財政", "金融", "上市", "上櫃", "併購", "IPO", "衰退", "市值", "市場", "稅"]
+}

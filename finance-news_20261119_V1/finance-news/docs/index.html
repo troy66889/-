@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>每日財經新聞</title>
+  <meta name="description" content="每天自動整理台股、美股與國際市場的財經新聞標題與原文連結">
+  <meta name="color-scheme" content="light dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    /* 先套用使用者選過的主題，避免畫面閃一下 */
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div>
+        <h1>每日財經新聞</h1>
+        <p class="updated" id="updated">載入中</p>
+      </div>
+      <button class="theme-btn" id="themeBtn" type="button">切換深色</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="toolbar" aria-label="篩選條件">
+      <div class="toolbar-top">
+        <div class="seg" role="group" aria-label="市場">
+          <button type="button" data-market="all" aria-pressed="true">全部</button>
+          <button type="button" data-market="tw" aria-pressed="false">台股與台灣財經</button>
+          <button type="button" data-market="global" aria-pressed="false">美股與國際</button>
+        </div>
+        <label class="search">
+          <span class="sr">搜尋標題關鍵字</span>
+          <input id="q" type="search" placeholder="搜尋標題、來源或主題" autocomplete="off">
+        </label>
+      </div>
+      <div class="chip-row">
+        <span class="row-label">來源</span>
+        <div class="chips" id="sourceChips"></div>
+      </div>
+      <div class="chip-row">
+        <span class="row-label">主題</span>
+        <div class="chips" id="topicChips"></div>
+      </div>
+      <p class="result-info" id="resultInfo" aria-live="polite"></p>
+    </section>
+
+    <div id="feed"></div>
+    <div class="more-wrap"><button class="more-btn" id="moreBtn" type="button" hidden>顯示更多</button></div>
+  </main>
+
+  <footer>
+    <details id="statusPanel">
+      <summary>來源抓取狀態</summary>
+      <ul id="statusList"></ul>
+    </details>
+    <p class="note">本站只整理標題與原文連結，文章內容的著作權屬於各新聞媒體。</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
