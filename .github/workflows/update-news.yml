@@ -48,10 +48,19 @@ jobs:
           git add docs/news.json
           if git diff --cached --quiet; then
             echo "news.json 沒有變動"
-          else
-            git commit -m "chore: update news $(TZ=Asia/Taipei date +'%Y-%m-%d %H:%M')"
-            git push
+            exit 0
           fi
+          git commit -m "chore: update news $(TZ=Asia/Taipei date +'%Y-%m-%d %H:%M')"
+          for attempt in 1 2 3; do
+            # 如果執行期間遠端有新的提交，先同步；news.json 衝突時採用這次剛抓到的版本
+            git pull --rebase -X theirs origin main || git rebase --abort 2>/dev/null || true
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::推送 news.json 失敗"
+          exit 1
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
